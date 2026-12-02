@@ -540,3 +540,6 @@ date,workflow,runs
 2026-11-30,Install smoke test,1
 2026-11-30,Mutation testing,1
 2026-11-30,Release PR automerge guard,2
+2026-12-01,Benchmarks,1
+2026-12-01,Real-world corpus,1
+2026-12-01,nuget stats,1
