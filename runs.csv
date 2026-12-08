@@ -547,3 +547,11 @@ date,workflow,runs
 2026-12-03,nuget stats,1
 2026-12-04,nuget stats,1
 2026-12-05,nuget stats,1
+2026-12-07,CI,2
+2026-12-07,CodeQL,3
+2026-12-07,Dependabot Updates,5
+2026-12-07,Dependabot auto-merge,2
+2026-12-07,Dependency report,1
+2026-12-07,Install smoke test,1
+2026-12-07,Mutation testing,1
+2026-12-07,Release PR automerge guard,2
