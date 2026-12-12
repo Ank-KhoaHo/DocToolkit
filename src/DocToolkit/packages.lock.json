@@ -167,11 +167,11 @@
       },
       "System.Security.Cryptography.Xml": {
         "type": "Direct",
-        "requested": "[10.0.13, )",
-        "resolved": "10.0.13",
-        "contentHash": "v6/GHhLaHkuN/ISgbKzBeyC7TP7S6Qm/dVyKA+p0ay9nlJyLif+spozjAGclY/FRIv2TC+KNQCo7dSNmupvWtQ==",
+        "requested": "[10.0.16, )",
+        "resolved": "10.0.16",
+        "contentHash": "hto53GVoG8gclyE8vo4uagoksQy8GkonohT+U8hV4CRaloAudIwavIhjTXPBphV3aRjGp/W6nKCk/OKo8OnvSg==",
         "dependencies": {
-          "System.Security.Cryptography.Pkcs": "10.0.13"
+          "System.Security.Cryptography.Pkcs": "10.0.16"
         }
       },
       "AngleSharp.Css": {
@@ -287,15 +287,15 @@
       },
       "System.Security.Cryptography.Pkcs": {
         "type": "Transitive",
-        "resolved": "10.0.13",
-        "contentHash": "a+EovgC1fBnwdlQ6cn3j4JFBfKqiFaFvoAhjisOoSvazLAcIznaBzPQP0oYnvccmeXfqUH1KebVZOxSeH6rMaw=="
+        "resolved": "10.0.16",
+        "contentHash": "gRnExUQuTqqhqKjmluyrH+oALicoAA+2wXWgT4zEIwOdLkNdcZwnUh4nEjyNh1HjhFEQLDwA2fCibQaNbMPKag=="
       },
       "doctoolkit.docx": {
         "type": "Project",
         "dependencies": {
           "AngleSharp": "[1.8.3, )",
           "ClosedXML": "[0.105.1, )",
-          "DocToolkit.Primitives": "[0.59.0, )",
+          "DocToolkit.Primitives": "[0.61.0, )",
           "DocumentFormat.OpenXml": "[3.5.1, )",
           "HtmlToOpenXml.dll": "[3.5.0, )",
           "OfficeIMO.Excel": "[3.5.3, )",
@@ -310,7 +310,7 @@
           "PDFsharp": "[6.2.4, )",
           "PdfPig": "[0.1.16, )",
           "SixLabors.Fonts": "[1.0.1, 1.0.1]",
-          "System.Security.Cryptography.Xml": "[10.0.13, )"
+          "System.Security.Cryptography.Xml": "[10.0.16, )"
         }
       },
       "doctoolkit.html": {
@@ -318,7 +318,7 @@
         "dependencies": {
           "AngleSharp": "[1.8.3, )",
           "ClosedXML": "[0.105.1, )",
-          "DocToolkit.Primitives": "[0.59.0, )",
+          "DocToolkit.Primitives": "[0.61.0, )",
           "DocumentFormat.OpenXml": "[3.5.1, )",
           "HtmlToOpenXml.dll": "[3.5.0, )",
           "OfficeIMO.Excel": "[3.5.3, )",
@@ -333,7 +333,7 @@
           "PDFsharp": "[6.2.4, )",
           "PdfPig": "[0.1.16, )",
           "SixLabors.Fonts": "[1.0.1, 1.0.1]",
-          "System.Security.Cryptography.Xml": "[10.0.13, )"
+          "System.Security.Cryptography.Xml": "[10.0.16, )"
         }
       },
       "doctoolkit.pdf": {
@@ -341,7 +341,7 @@
         "dependencies": {
           "AngleSharp": "[1.8.3, )",
           "ClosedXML": "[0.105.1, )",
-          "DocToolkit.Primitives": "[0.59.0, )",
+          "DocToolkit.Primitives": "[0.61.0, )",
           "DocumentFormat.OpenXml": "[3.5.1, )",
           "HtmlToOpenXml.dll": "[3.5.0, )",
           "OfficeIMO.Excel": "[3.5.3, )",
@@ -356,7 +356,7 @@
           "PDFsharp": "[6.2.4, )",
           "PdfPig": "[0.1.16, )",
           "SixLabors.Fonts": "[1.0.1, 1.0.1]",
-          "System.Security.Cryptography.Xml": "[10.0.13, )"
+          "System.Security.Cryptography.Xml": "[10.0.16, )"
         }
       },
       "doctoolkit.pptx": {
@@ -364,7 +364,7 @@
         "dependencies": {
           "AngleSharp": "[1.8.3, )",
           "ClosedXML": "[0.105.1, )",
-          "DocToolkit.Primitives": "[0.59.0, )",
+          "DocToolkit.Primitives": "[0.61.0, )",
           "DocumentFormat.OpenXml": "[3.5.1, )",
           "HtmlToOpenXml.dll": "[3.5.0, )",
           "OfficeIMO.Excel": "[3.5.3, )",
@@ -379,7 +379,7 @@
           "PDFsharp": "[6.2.4, )",
           "PdfPig": "[0.1.16, )",
           "SixLabors.Fonts": "[1.0.1, 1.0.1]",
-          "System.Security.Cryptography.Xml": "[10.0.13, )"
+          "System.Security.Cryptography.Xml": "[10.0.16, )"
         }
       },
       "doctoolkit.primitives": {
@@ -401,7 +401,7 @@
           "PDFsharp": "[6.2.4, )",
           "PdfPig": "[0.1.16, )",
           "SixLabors.Fonts": "[1.0.1, 1.0.1]",
-          "System.Security.Cryptography.Xml": "[10.0.13, )"
+          "System.Security.Cryptography.Xml": "[10.0.16, )"
         }
       },
       "doctoolkit.xlsx": {
@@ -409,7 +409,7 @@
         "dependencies": {
           "AngleSharp": "[1.8.3, )",
           "ClosedXML": "[0.105.1, )",
-          "DocToolkit.Primitives": "[0.59.0, )",
+          "DocToolkit.Primitives": "[0.61.0, )",
           "DocumentFormat.OpenXml": "[3.5.1, )",
           "HtmlToOpenXml.dll": "[3.5.0, )",
           "OfficeIMO.Excel": "[3.5.3, )",
@@ -424,7 +424,7 @@
           "PDFsharp": "[6.2.4, )",
           "PdfPig": "[0.1.16, )",
           "SixLabors.Fonts": "[1.0.1, 1.0.1]",
-          "System.Security.Cryptography.Xml": "[10.0.13, )"
+          "System.Security.Cryptography.Xml": "[10.0.16, )"
         }
       }
     },
@@ -595,12 +595,12 @@
       },
       "System.Security.Cryptography.Xml": {
         "type": "Direct",
-        "requested": "[10.0.13, )",
-        "resolved": "10.0.13",
-        "contentHash": "v6/GHhLaHkuN/ISgbKzBeyC7TP7S6Qm/dVyKA+p0ay9nlJyLif+spozjAGclY/FRIv2TC+KNQCo7dSNmupvWtQ==",
+        "requested": "[10.0.16, )",
+        "resolved": "10.0.16",
+        "contentHash": "hto53GVoG8gclyE8vo4uagoksQy8GkonohT+U8hV4CRaloAudIwavIhjTXPBphV3aRjGp/W6nKCk/OKo8OnvSg==",
         "dependencies": {
-          "Microsoft.Bcl.Cryptography": "10.0.13",
-          "System.Security.Cryptography.Pkcs": "10.0.13"
+          "Microsoft.Bcl.Cryptography": "10.0.16",
+          "System.Security.Cryptography.Pkcs": "10.0.16"
         }
       },
       "AngleSharp.Css": {
@@ -636,10 +636,10 @@
       },
       "Microsoft.Bcl.Cryptography": {
         "type": "Transitive",
-        "resolved": "10.0.13",
-        "contentHash": "6H3QqvjxTgCt4gxVVCJVjo35Zh/gzjw7NXidIx0ghZrgYYMUja/7JJ4g39ynE/OH5YBBbUhlmirGR/AuYpNIuA==",
+        "resolved": "10.0.16",
+        "contentHash": "RwBTKBhOWE9vu8iX9RQPoEooRSaBwGdQMK+fRRjzan21cmjstnitC5d31xmxzdtXnpxXSFVhw1GZFOIo7NTHkA==",
         "dependencies": {
-          "System.Formats.Asn1": "10.0.13"
+          "System.Formats.Asn1": "10.0.16"
         }
       },
       "Microsoft.Extensions.DependencyInjection.Abstractions": {
@@ -719,8 +719,8 @@
       },
       "System.Formats.Asn1": {
         "type": "Transitive",
-        "resolved": "10.0.13",
-        "contentHash": "uwKFGyJaUQ8xsf+wddv512+UIU1O4reOveom3y0gpQr86P1ReAKcQa/UdOZtg1etTIHgb01/grXp00tgeGBxqA=="
+        "resolved": "10.0.16",
+        "contentHash": "FZ6x92fgHOP4GqR057MnW0iIJUUwPhgCnjZ098JMeZHkQKRTEJlsVTjcLzYpbI8AYbQuJjrb6OT9nNnwGvLKCQ=="
       },
       "System.IO.Packaging": {
         "type": "Transitive",
@@ -729,11 +729,11 @@
       },
       "System.Security.Cryptography.Pkcs": {
         "type": "Transitive",
-        "resolved": "10.0.13",
-        "contentHash": "a+EovgC1fBnwdlQ6cn3j4JFBfKqiFaFvoAhjisOoSvazLAcIznaBzPQP0oYnvccmeXfqUH1KebVZOxSeH6rMaw==",
+        "resolved": "10.0.16",
+        "contentHash": "gRnExUQuTqqhqKjmluyrH+oALicoAA+2wXWgT4zEIwOdLkNdcZwnUh4nEjyNh1HjhFEQLDwA2fCibQaNbMPKag==",
         "dependencies": {
-          "Microsoft.Bcl.Cryptography": "10.0.13",
-          "System.Formats.Asn1": "10.0.13"
+          "Microsoft.Bcl.Cryptography": "10.0.16",
+          "System.Formats.Asn1": "10.0.16"
         }
       },
       "System.Text.Encoding.CodePages": {
@@ -746,7 +746,7 @@
         "dependencies": {
           "AngleSharp": "[1.8.3, )",
           "ClosedXML": "[0.105.1, )",
-          "DocToolkit.Primitives": "[0.59.0, )",
+          "DocToolkit.Primitives": "[0.61.0, )",
           "DocumentFormat.OpenXml": "[3.5.1, )",
           "HtmlToOpenXml.dll": "[3.5.0, )",
           "OfficeIMO.Excel": "[3.5.3, )",
@@ -761,7 +761,7 @@
           "PDFsharp": "[6.2.4, )",
           "PdfPig": "[0.1.16, )",
           "SixLabors.Fonts": "[1.0.1, 1.0.1]",
-          "System.Security.Cryptography.Xml": "[10.0.13, )"
+          "System.Security.Cryptography.Xml": "[10.0.16, )"
         }
       },
       "doctoolkit.html": {
@@ -769,7 +769,7 @@
         "dependencies": {
           "AngleSharp": "[1.8.3, )",
           "ClosedXML": "[0.105.1, )",
-          "DocToolkit.Primitives": "[0.59.0, )",
+          "DocToolkit.Primitives": "[0.61.0, )",
           "DocumentFormat.OpenXml": "[3.5.1, )",
           "HtmlToOpenXml.dll": "[3.5.0, )",
           "OfficeIMO.Excel": "[3.5.3, )",
@@ -784,7 +784,7 @@
           "PDFsharp": "[6.2.4, )",
           "PdfPig": "[0.1.16, )",
           "SixLabors.Fonts": "[1.0.1, 1.0.1]",
-          "System.Security.Cryptography.Xml": "[10.0.13, )"
+          "System.Security.Cryptography.Xml": "[10.0.16, )"
         }
       },
       "doctoolkit.pdf": {
@@ -792,7 +792,7 @@
         "dependencies": {
           "AngleSharp": "[1.8.3, )",
           "ClosedXML": "[0.105.1, )",
-          "DocToolkit.Primitives": "[0.59.0, )",
+          "DocToolkit.Primitives": "[0.61.0, )",
           "DocumentFormat.OpenXml": "[3.5.1, )",
           "HtmlToOpenXml.dll": "[3.5.0, )",
           "OfficeIMO.Excel": "[3.5.3, )",
@@ -807,7 +807,7 @@
           "PDFsharp": "[6.2.4, )",
           "PdfPig": "[0.1.16, )",
           "SixLabors.Fonts": "[1.0.1, 1.0.1]",
-          "System.Security.Cryptography.Xml": "[10.0.13, )"
+          "System.Security.Cryptography.Xml": "[10.0.16, )"
         }
       },
       "doctoolkit.pptx": {
@@ -815,7 +815,7 @@
         "dependencies": {
           "AngleSharp": "[1.8.3, )",
           "ClosedXML": "[0.105.1, )",
-          "DocToolkit.Primitives": "[0.59.0, )",
+          "DocToolkit.Primitives": "[0.61.0, )",
           "DocumentFormat.OpenXml": "[3.5.1, )",
           "HtmlToOpenXml.dll": "[3.5.0, )",
           "OfficeIMO.Excel": "[3.5.3, )",
@@ -830,7 +830,7 @@
           "PDFsharp": "[6.2.4, )",
           "PdfPig": "[0.1.16, )",
           "SixLabors.Fonts": "[1.0.1, 1.0.1]",
-          "System.Security.Cryptography.Xml": "[10.0.13, )"
+          "System.Security.Cryptography.Xml": "[10.0.16, )"
         }
       },
       "doctoolkit.primitives": {
@@ -852,7 +852,7 @@
           "PDFsharp": "[6.2.4, )",
           "PdfPig": "[0.1.16, )",
           "SixLabors.Fonts": "[1.0.1, 1.0.1]",
-          "System.Security.Cryptography.Xml": "[10.0.13, )"
+          "System.Security.Cryptography.Xml": "[10.0.16, )"
         }
       },
       "doctoolkit.xlsx": {
@@ -860,7 +860,7 @@
         "dependencies": {
           "AngleSharp": "[1.8.3, )",
           "ClosedXML": "[0.105.1, )",
-          "DocToolkit.Primitives": "[0.59.0, )",
+          "DocToolkit.Primitives": "[0.61.0, )",
           "DocumentFormat.OpenXml": "[3.5.1, )",
           "HtmlToOpenXml.dll": "[3.5.0, )",
           "OfficeIMO.Excel": "[3.5.3, )",
@@ -875,7 +875,7 @@
           "PDFsharp": "[6.2.4, )",
           "PdfPig": "[0.1.16, )",
           "SixLabors.Fonts": "[1.0.1, 1.0.1]",
-          "System.Security.Cryptography.Xml": "[10.0.13, )"
+          "System.Security.Cryptography.Xml": "[10.0.16, )"
         }
       }
     }
