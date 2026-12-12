@@ -93,9 +93,11 @@
       inherit that ItemGroup. Every core version up to 0.57.2 resolves 10.0.10 through
       OfficeIMO.Security, so without this a consumer of this package gets the vulnerable version
       whatever core they land on. Remove it with the core's pin, or once the core floor above
-      reaches a release that carries it.
+      reaches a release that carries it. Raised to 10.0.16 with the core's pin (C49): every core
+      version from 0.57.3 to 0.61.0 asks for 10.0.13, which brings Microsoft.Bcl.Cryptography
+      10.0.13 on net8.0, and GHSA-jhxf-6qff-p2jg covers it.
     -->
-    <PackageReference Include="System.Security.Cryptography.Xml" Version="[10.0.13, )" />
+    <PackageReference Include="System.Security.Cryptography.Xml" Version="[10.0.16, )" />
   </ItemGroup>
 
   <!--

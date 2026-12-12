@@ -159,11 +159,16 @@
       A direct reference is the only way to move them without moving the OfficeIMO engine too.
       First-party Microsoft, MIT, fully managed.
 
-      Remove this line once OfficeIMO.Security itself requires 10.0.13 or later - from then on it
+      Raised to 10.0.16 (C49). GHSA-jhxf-6qff-p2jg (high, published 2026-12-10) covers
+      Microsoft.Bcl.Cryptography 10.0.0-10.0.15, which Xml brings through Pkcs on net8.0 only (on
+      net10.0 it is part of the framework). 10.0.16 fixes it, and Xml 10.0.16 requires Pkcs and
+      Bcl.Cryptography 10.0.16, so this one line lifts all three.
+
+      Remove this line once OfficeIMO.Security itself requires 10.0.16 or later - from then on it
       only duplicates the transitive edge and hides when the floor moves again. The extensions
       package repeats the pin in its own csproj, since it does not inherit this ItemGroup.
     -->
-    <PackageReference Include="System.Security.Cryptography.Xml" Version="10.0.13" />
+    <PackageReference Include="System.Security.Cryptography.Xml" Version="10.0.16" />
 
     <!--
       Promoted from TRANSITIVE to direct for DocToDocxConverter (legacy .doc import). It arrived
