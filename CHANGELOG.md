@@ -10,6 +10,13 @@ version, from a single tag (see README.md > Releasing). Entries below are prefix
 **Extensions:** when they apply to only one package; unprefixed entries apply to both or to
 repo-wide tooling (CI, release pipeline).
 
+## [0.61.1](https://github.com/Ank-KhoaHo/DocToolkit/compare/v0.61.0...v0.61.1) (2026-12-12)
+
+
+### Fixed
+
+* lift System.Security.Cryptography.Xml to 10.0.16 past GHSA-jhxf-6qff-p2jg (C49) ([#571](https://github.com/Ank-KhoaHo/DocToolkit/issues/571)) ([6bfa618](https://github.com/Ank-KhoaHo/DocToolkit/commit/6bfa61841058595676d3891add91beb723ce8241))
+
 ## [0.61.0](https://github.com/Ank-KhoaHo/DocToolkit/compare/v0.60.1...v0.61.0) (2026-11-13)
 
 
