@@ -562,3 +562,13 @@ date,workflow,runs
 2026-12-11,CodeQL,2
 2026-12-11,nuget stats,1
 2026-12-11,release-please,2
+2026-12-12,CI,5
+2026-12-12,CodeQL,4
+2026-12-12,Dependabot auto-merge,2
+2026-12-12,Docs,2
+2026-12-12,Install smoke test,2
+2026-12-12,Release,2
+2026-12-12,Release PR automerge guard,2
+2026-12-12,Release curation state,2
+2026-12-12,nuget stats,1
+2026-12-12,release-please,2
