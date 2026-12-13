@@ -277,12 +277,17 @@ def self_test():
         bad += 1
         print("::error::self-test case 'markers missing': expected ValueError")
     except ValueError:
-        pass
+        pass  # expected: the case passes
     if bad:
         print(f"::error::self-test failed {bad} case(s)")
         return 1
     print("self-test passed")
     return 0
+
+
+def _read(path):
+    with open(path, encoding="utf-8") as f:
+        return f.read()
 
 
 def main(argv):
@@ -291,9 +296,9 @@ def main(argv):
     paths = sorted(glob.glob(APPROVED_GLOB))
     if not paths:
         sys.exit(f"::error::No approved API files at {APPROVED_GLOB}; this check cannot run.")
-    api = load_api([open(p, encoding="utf-8").read() for p in paths])
+    api = load_api([_read(p) for p in paths])
     try:
-        calls = find_calls(open(INDEX, encoding="utf-8").read())
+        calls = find_calls(_read(INDEX))
     except ValueError as e:
         sys.exit(f"::error::{INDEX}: {e}")
     for cls, method, n in calls:

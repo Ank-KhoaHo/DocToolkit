@@ -40,7 +40,8 @@ SKIP_DIRS = {".git", "node_modules", "bin", "obj", "_site", "artifacts", "TestRe
 LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+?)(?:\s+\"[^\"]*\")?\)")
 ROW = re.compile(r"<tr data-id=\"([^\"]+)\"")
 ROWLINK = re.compile(r"<tr data-id=\"[^\"]+\"[^>]*>\s*<td class=\"id\"><a href=\"([^\"]+)\"")
-SCRIPT = re.compile(r"<script\b.*?</script>", re.S | re.I)
+# The end tag may carry spaces or junk before ">" (`</script >`), as browsers accept (C48).
+SCRIPT = re.compile(r"<script\b.*?</script\b[^>]*>", re.S | re.I)
 HEADING = re.compile(r"#\s+([A-Z]+[0-9][A-Za-z0-9-]*)\s*$")
 
 # A path-shaped token in a comment or in prose.

@@ -84,7 +84,8 @@ def main() -> int:
         return 0
 
     available = ", ".join(h.group("version") for h in headings[:5])
-    sys.exit(f"error: version {wanted} not found in CHANGELOG.md. Most recent: {available}")
+    # raise, not sys.exit: CodeQL cannot see that sys.exit never returns (C48, py/mixed-returns).
+    raise SystemExit(f"error: version {wanted} not found in CHANGELOG.md. Most recent: {available}")
 
 
 if __name__ == "__main__":

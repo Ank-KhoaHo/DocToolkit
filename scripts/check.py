@@ -182,7 +182,7 @@ def _cleanup(step, cwd):
     try:
         subprocess.run(step.cleanup, cwd=cwd, capture_output=True, timeout=60)
     except (OSError, subprocess.SubprocessError):
-        pass
+        pass  # best effort: a failed cleanup must never fail the gate
 
 
 def _stop_tree(proc):
@@ -198,16 +198,16 @@ def _stop_tree(proc):
             subprocess.run(["taskkill", "/F", "/T", "/PID", str(proc.pid)],
                            capture_output=True, timeout=30)
         except (OSError, subprocess.SubprocessError):
-            pass
+            pass  # the process tree may already be gone
     else:
         try:
             os.killpg(proc.pid, signal.SIGKILL)
         except OSError:
-            pass
+            pass  # the process group may already be gone
     try:
         proc.kill()
     except OSError:
-        pass
+        pass  # the process may already be gone
 
 
 def run_step(step, cwd=ROOT, show=True):
@@ -335,7 +335,7 @@ def _stop_leftovers(beat):
         try:
             os.kill(int(Path(str(beat) + suffix).read_text()), signal.SIGTERM)
         except (OSError, ValueError):
-            pass
+            pass  # the pid file may be stale, empty or gone
 
 def _named(name, limit):
     return Step(name, [PY, "-c", "pass"], limit)
