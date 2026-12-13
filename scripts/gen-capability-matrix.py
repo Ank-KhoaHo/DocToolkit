@@ -161,7 +161,7 @@ def render_conversions(conversions: list[tuple[str, str]]) -> list[str]:
         out.append(f"| **{src}** | " + " | ".join(cells) + " |")
 
     out += ["", "A **✅** is a converter that ships; **·** is a pair with no converter, not a "
-                "promise about one. Read a row as \"from this format, into these\".", ""]
+                + "promise about one. Read a row as \"from this format, into these\".", ""]
     return out
 
 
@@ -173,8 +173,8 @@ def render_editors(editors: dict[str, list[str]]) -> list[str]:
         out.append(f"| **{EDITOR_FORMAT[editor]}** (`{editor}`) | {listed} |")
 
     out += ["", "Method names only. What each one does, and the traps in it, are in the guides — "
-                "this table exists to be complete and current, which prose has repeatedly failed "
-                "to be.", ""]
+                + "this table exists to be complete and current, which prose has repeatedly failed "
+                + "to be.", ""]
     return out
 
 

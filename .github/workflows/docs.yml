@@ -32,7 +32,13 @@ concurrency:
 
 jobs:
   build-and-deploy:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    # The repository check keeps a fork's code out of this privileged job (C48, CodeQL
+    # actions/untrusted-checkout). Only a tag or a published release starts "Release" today, which a
+    # fork cannot do; the check holds even if that trigger ever widens.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
     environment:
       name: github-pages

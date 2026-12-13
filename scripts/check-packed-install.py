@@ -41,7 +41,6 @@ TWO RULES INHERITED FROM `install-smoke.yml`, both of which it paid for:
 import argparse
 import glob
 import io
-import json
 import os
 import pathlib
 import re

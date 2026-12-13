@@ -168,12 +168,12 @@ def self_test():
         render({k: v for k, v in _APPROVED.items() if k != "DocToolkit.Pptx"})
         expect("a missing group raises KeyError", False)
     except KeyError:
-        pass
+        pass  # expected: the case passes
     try:
         render({**_APPROVED, "DocToolkit.Html": "namespace DocToolkit\n{\n    public static class X { }\n}"})
         expect("an unknown approved file raises ValueError", False)
     except ValueError:
-        pass
+        pass  # expected: the case passes
 
     page = f"# Title\n\nBefore.\n\n{BEGIN}\nstale\n{END}\n\nAfter.\n"
     out = replace_block(page, block)
@@ -196,7 +196,7 @@ def self_test():
         replace_block("# no markers\n", block)
         expect("missing markers raise ValueError", False)
     except ValueError:
-        pass
+        pass  # expected: the case passes
 
     for name in bad:
         print(f"::error::self-test case '{name}' failed")
@@ -210,7 +210,7 @@ def self_test():
 def main(argv):
     if "--self-test" in argv:
         return self_test()
-    approved = {pathlib.Path(p).name.removesuffix(".approved.txt"): open(p, encoding="utf-8").read()
+    approved = {pathlib.Path(p).name.removesuffix(".approved.txt"): pathlib.Path(p).read_text(encoding="utf-8")
                 for p in sorted(glob.glob(APPROVED_GLOB))}
     path = pathlib.Path(README)
     raw = path.read_bytes().decode("utf-8")

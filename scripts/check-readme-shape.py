@@ -588,7 +588,8 @@ def main(argv):
         return self_test()
     failed = False
     for path, kind in ((ROOT, "root"), (NUGET, "nuget")):
-        text = open(path, encoding="utf-8").read()
+        with open(path, encoding="utf-8") as f:
+            text = f.read()
         errors = check_page(text, kind)
         for line in errors:
             print(f"::error file={path}::{line}")

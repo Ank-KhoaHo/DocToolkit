@@ -150,9 +150,9 @@ def render(rows: list[tuple[str, str, list[str]]]) -> str:
     out += [
         "",
         "Generated from `.github/workflows/*.yml`. A guard added to a job appears here "
-        "automatically; one moved between jobs moves with it. What each guard means, and "
-        "what to do when it fails, is the table above — that part is written by hand "
-        "because it cannot be derived.",
+        + "automatically; one moved between jobs moves with it. What each guard means, and "
+        + "what to do when it fails, is the table above — that part is written by hand "
+        + "because it cannot be derived.",
         "",
     ]
     return "\n".join(out)
