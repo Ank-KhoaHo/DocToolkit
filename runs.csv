@@ -578,3 +578,12 @@ date,workflow,runs
 2026-12-13,Release PR automerge guard,1
 2026-12-13,nuget stats,1
 2026-12-13,release-please,1
+2026-12-14,CI,4
+2026-12-14,CodeQL,5
+2026-12-14,Dependabot Updates,5
+2026-12-14,Dependabot auto-merge,2
+2026-12-14,Dependency report,1
+2026-12-14,Mutation testing,1
+2026-12-14,Release PR automerge guard,2
+2026-12-14,nuget stats,1
+2026-12-14,release-please,2
