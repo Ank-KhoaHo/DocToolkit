@@ -12,8 +12,8 @@ Generated from 128 day(s) of samples, 2026-08-07 to 2026-12-15.
 | core | 0.56.0 | 878 | 9 /6d | 66 | `▃▂▂█▁▁` |
 | core | 0.24.0 | 798 | 2 /6d | 66 | `██▁▁▁▁` |
 | core | 0.42.0 | 760 | 2 /6d | 66 | `██▁▁▁▁` |
-| core | 0.34.0 | 706 | 4 /6d | 66 | `██▁██▁` |
-| core | 0.61.0 | 697 | 121 /6d | 66 | `▇▁▂█▁▁` |
+| core | 0.34.0 | 707 | 5 /6d | 66 | `██▁███` |
+| core | 0.61.0 | 698 | 122 /6d | 66 | `▇▁▂█▁▁` |
 | core | 0.28.0 | 594 | 4 /6d | 66 | `██▁█▁█` |
 | core | 0.43.0 | 575 | 5 /6d | 66 | `█▃▁▃▁▁` |
 | core | 0.58.0 | 553 | 88 /6d | 66 | `▂▁▁█▂▂` |
@@ -93,10 +93,10 @@ Generated from 128 day(s) of samples, 2026-08-07 to 2026-12-15.
 | core | 0.3.10 | 139 | 3 /6d | 66 | `█▄▁▁▁▁` |
 | core | 0.3.8 | 135 | 3 /6d | 66 | `█▄▁▁▁▁` |
 | core | 0.3.4 | 127 | 3 /6d | 66 | `█▄▁▁▁▁` |
+| core | 0.61.1 | 127 | 127 /3d | 66 | `▆█▄` |
 | core | 0.2.2 | 125 | 3 /6d | 66 | `█▄▁▁▁▁` |
 | core | 0.3.0 | 125 | 3 /6d | 66 | `█▄▁▁▁▁` |
 | core | 0.3.3 | 125 | 4 /6d | 66 | `█▄▁▁▄▁` |
-| core | 0.61.1 | 124 | 124 /3d | 66 | `▆█▃` |
 | core | 0.3.1 | 123 | 4 /6d | 66 | `██▁▁▁▁` |
 | core | 0.36.0 | 68 | — | 66 | `` |
 | extensions | 0.42.0 | 687 | 4 /6d | 66 | `█▃▁▁▁▁` |
@@ -191,7 +191,7 @@ Generated from 128 day(s) of samples, 2026-08-07 to 2026-12-15.
 | extensions | 0.3.10 | 127 | 5 /6d | 66 | `█▂▁▁▁▁` |
 | extensions | 0.3.0 | 123 | 5 /6d | 66 | `█▂▁▁▁▁` |
 | extensions | 0.3.1 | 122 | 5 /6d | 66 | `█▂▁▁▁▁` |
-| extensions | 0.61.1 | 113 | 113 /3d | 66 | `██▄` |
+| extensions | 0.61.1 | 116 | 116 /3d | 66 | `██▄` |
 
 **This does not yet tell you whether anyone outside our own CI uses the package.**
 It records the history needed to answer that once a sound method exists, because
