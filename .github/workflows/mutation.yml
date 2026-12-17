@@ -156,6 +156,16 @@ jobs:
       # sits under the measured score for the reason it always did - the same
       # reasoning as scripts/check-coverage.py's floors: a threshold set exactly at
       # the measurement fails on the day it lands and trains people to lower it.
+      #
+      # THE APPROVAL TESTS ARE LEFT OUT OF THIS RUN, on purpose (C50, 2026-12-17). stryker-config.json's
+      # test-case-filter drops ApiSurfaceTests and PublicApiApprovalTests. Both load a second, same-named
+      # copy of each mutated assembly, and that copy corrupted Stryker's record of which test covers
+      # which mutant: on unchanged code the score swung from 72% to 95%, and 48 mutants the suite kills
+      # were reported "survived" with 41 tests over them. Measured locally on one commit: 78.95% with
+      # them, 97.60% without (58 uncovered mutants -> 1). They cost nothing here: no mutant changes the
+      # public API, so they could never kill one honestly. They still run in ci.yml on every push.
+      # Tried and rejected first: perTestInIsolation (still capturing coverage after 2h52m, past this
+      # job's 90 minutes) and serial xunit collections (78.95%, no better).
       - name: Run Stryker
         run: dotnet stryker
 

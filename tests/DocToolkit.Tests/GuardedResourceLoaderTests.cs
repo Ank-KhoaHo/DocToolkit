@@ -631,4 +631,18 @@ public class GuardedResourceLoaderTests
             // Either way there is nothing left to serve.
         }
     }
+
+
+    // C50. UseProxy = false had no test: proving it by behaviour means setting the process-wide
+    // HttpClient.DefaultProxy, which other suites in this assembly depend on. Reading the flag off
+    // the handler the loader's one client is built from touches no shared state.
+    [Fact]
+    public void TheHandlerNeverUsesAProxy()
+    {
+        using var handler = GuardedResourceLoader.CreateHandler();
+
+        Assert.False(handler.UseProxy, "a proxy would carry the request past the address check");
+        Assert.False(handler.AllowAutoRedirect, "an unvalidated redirect hop bypasses the address check");
+        Assert.False(handler.UseCookies, "a cookie one site set must not ride along to the next");
+    }
 }

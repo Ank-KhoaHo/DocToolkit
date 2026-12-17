@@ -234,6 +234,7 @@ public sealed class XlsxFormat
         ArgumentNullException.ThrowIfNull(numberFormat);
 
         if (string.IsNullOrWhiteSpace(numberFormat))
+            // Stryker disable once String : deliberately unpinned - the words restate the guard; see XlsxPresentationTests.AnInstructionalMessageKeepsItsInSTRUCTION
             throw new ArgumentException("Number format was blank.", nameof(numberFormat));
 
         var formats = new Dictionary<string, string>(ColumnNumberFormats, StringComparer.OrdinalIgnoreCase)

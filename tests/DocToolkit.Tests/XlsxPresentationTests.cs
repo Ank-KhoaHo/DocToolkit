@@ -1099,4 +1099,30 @@ public class XlsxPresentationTests
         Assert.True(sheet.Cell("A3").HasComment);
         Assert.True(sheet.Cell("B3").HasComment);
     }
+
+
+    // C50. `pageSetup ?? PageSetup` with its sides swapped kept the FIRST page setup forever, and
+    // no test ever set two.
+    [Fact]
+    public void ALaterPageSetupReplacesAnEarlierOne()
+    {
+        var portrait = XlsxPageSetup.Of(XlsxPageOrientation.Portrait);
+
+        var format = XlsxFormat.None
+            .WithPageSetup(XlsxPageSetup.Of(XlsxPageOrientation.Landscape))
+            .WithPageSetup(portrait);
+
+        Assert.Same(portrait, format.PageSetup);
+    }
+
+    // C50. Instructional, in the sense AnInstructionalMessageKeepsItsInSTRUCTION means: it shows a
+    // valid column and echoes the bad one back, which the exception type alone cannot.
+    [Fact]
+    public void ABadColumnIsAnsweredWithAValidOneAndTheInputEchoed()
+    {
+        var ex = Assert.Throws<ArgumentException>(() => XlsxFormat.None.WithColumnWidth("B2", 10));
+
+        Assert.Contains("such as \"B\"", ex.Message, StringComparison.Ordinal);
+        Assert.Contains("\"B2\"", ex.Message, StringComparison.Ordinal);
+    }
 }

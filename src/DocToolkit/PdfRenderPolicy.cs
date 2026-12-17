@@ -82,6 +82,7 @@ internal static class PdfRenderPolicy
     /// behavioural guard and this one say different things: this fails the moment somebody
     /// constructs the options without the flags, whatever the document happens to contain.
     /// </summary>
+    // Stryker disable once Block : equivalent - an emptied body returns (false, false), the very values the test asserts; the real flags are what it reads
     internal static (bool AllowRemote, bool AllowLocal) DescribeForTests()
     {
         var policy = Policy();

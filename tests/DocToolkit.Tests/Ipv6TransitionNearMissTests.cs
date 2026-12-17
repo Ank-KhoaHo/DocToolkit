@@ -148,4 +148,19 @@ public class Ipv6TransitionNearMissTests
     // ATransitionWrapperIsUnwrappedFromExactlyTheRightBytes, which needed 172.16.0.5 rather than
     // the 10.0.0.5 every other test uses, because a shifted read of a 10.x address lands back
     // inside 10.0.0.0/8 and stays blocked.
+
+
+    // C50. The blocklist reads only the first two octets, so a wrong THIRD octet in the unwrapped
+    // address changes no verdict, and `offset + 2` turned into `offset - 2` survived every test
+    // above. Reading the extraction itself pins every byte, for each form that unwraps by offset.
+    [Theory]
+    [InlineData("2002:c0a8:0102::", "192.168.1.2")]     // 6to4, bytes 2-5
+    [InlineData("64:ff9b::c0a8:0102", "192.168.1.2")]   // NAT64 well-known prefix, bytes 12-15
+    [InlineData("::ffff:0:c0a8:0102", "192.168.1.2")]   // IPv4-translated (SIIT), bytes 12-15
+    [InlineData("::c0a8:0102", "192.168.1.2")]          // IPv4-compatible, bytes 12-15
+    public void TryGetEmbeddedIPv4_ReadsEveryByteOfTheEmbeddedAddress(string ipv6, string ipv4)
+    {
+        Assert.True(GuardedResourceLoader.TryGetEmbeddedIPv4(IPAddress.Parse(ipv6), out var embedded));
+        Assert.Equal(IPAddress.Parse(ipv4), embedded);
+    }
 }

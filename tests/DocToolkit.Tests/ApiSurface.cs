@@ -144,6 +144,16 @@ internal static class ApiSurface
     /// </para>
     ///
     /// <para>
+    /// <b>The rest was closed by leaving these tests out of the mutation run (C50, 2026-12-17).</b>
+    /// The residual was not one sixth for long: by December the weekly score swung between 72% and
+    /// 95% on unchanged code. <c>stryker-config.json</c>'s <c>test-case-filter</c> now drops
+    /// <c>ApiSurfaceTests</c> and <c>PublicApiApprovalTests</c> from Stryker's runs only; on one
+    /// commit that took the score from 78.95% to 97.60% and the uncovered mutants from 58 to 1.
+    /// Nothing is lost, since no mutant changes the public API, and ci.yml still runs both on every
+    /// push. The renaming above stays, for any Stryker run that does not use this config.
+    /// </para>
+    ///
+    /// <para>
     /// The exact mechanism inside Stryker's data collector was never identified precisely, in
     /// either version. Renaming is a Mono.Cecil metadata edit, not an IL rewrite: it changes
     /// <see cref="AssemblyNameDefinition.Name"/> and the module's own name, and nothing a mutant or

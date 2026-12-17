@@ -24,6 +24,7 @@ internal static class MarkdownImportOptions
         // Get-only, so it is emptied in place rather than replaced - the same shape, and the same
         // reasoning, as DocToolkitOptions.RemoteImage: mutating cannot lose a restrictive default
         // that nobody deliberately changed, whereas assigning a fresh collection can.
+        // Stryker disable once Statement : equivalent today - OfficeIMO's default is empty (measured 2026-12-17, C50); ImportOptions_AllowNoLocalImageDirectory fails if an upstream default ever appears
         options.AllowedImageDirectories.Clear();
 
         return options;
