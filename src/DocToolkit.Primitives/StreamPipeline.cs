@@ -85,11 +85,13 @@ internal static class StreamPipeline
         }
         catch (OperationCanceledException)
         {
+            // Stryker disable once Statement : equivalent - scratch is a MemoryStream (NewScratch); Dispose frees nothing the collector would not
             scratch.Dispose();
             throw;
         }
         catch (Exception ex)
         {
+            // Stryker disable once Statement : equivalent - scratch is a MemoryStream (NewScratch); Dispose frees nothing the collector would not
             scratch.Dispose();
             throw new DocumentConversionException(failureMessage, ex);
         }

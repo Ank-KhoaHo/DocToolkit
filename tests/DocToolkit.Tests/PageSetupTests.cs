@@ -208,6 +208,23 @@ public class PageSetupTests
     }
 
     [Fact]
+    public void TheRangeMessagesNameTheUpperLimit()
+    {
+        // C51: the upper limit is not something a caller can guess - it is int.MaxValue twentieths
+        // of a point, because that is what the OOXML attribute holds - so the message is the only
+        // place they learn it. Pinned per message: the two are separate strings.
+        var limit = (int.MaxValue / 20d).ToString(System.Globalization.CultureInfo.InvariantCulture);
+
+        var size = Assert.Throws<ArgumentOutOfRangeException>(() => PageSetup.Custom(double.MaxValue, 400));
+        Assert.Contains("Page dimensions", size.Message, StringComparison.Ordinal);
+        Assert.Contains($"no more than {limit} points", size.Message, StringComparison.Ordinal);
+
+        var margin = Assert.Throws<ArgumentOutOfRangeException>(() => PageSetup.A4.WithMargins(double.MaxValue));
+        Assert.Contains("Margins", margin.Message, StringComparison.Ordinal);
+        Assert.Contains($"no more than {limit} points", margin.Message, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void Custom_NamesTheOffendingParameter()
     {
         var ex = Assert.Throws<ArgumentOutOfRangeException>(() => PageSetup.Custom(0, 400));
