@@ -551,4 +551,21 @@ public class ImageInspectorEdgeCaseTests
 
         Assert.Equal("heightPoints", ex.ParamName);
     }
+
+
+    // C50. The message is the only place a caller learns the limit, so its words and both numbers
+    // are pinned: emptying either half, or turning the points division into a multiplication,
+    // fails here. Both numbers are integers, so no culture can change how they print.
+    [Fact]
+    public void Resolve_NamesTheLimitInEmuAndInPoints()
+    {
+        var info = new ImageInfo(ImageFormat.Png, 100, 50);
+
+        var ex = Assert.Throws<ArgumentOutOfRangeException>(
+            () => ImageInspector.Resolve(info, widthPoints: 1e9, heightPoints: 10));
+
+        Assert.Contains("outside what OOXML can represent", ex.Message, StringComparison.Ordinal);
+        Assert.Contains("2147483647 EMU", ex.Message, StringComparison.Ordinal);
+        Assert.Contains("169093 points", ex.Message, StringComparison.Ordinal);
+    }
 }

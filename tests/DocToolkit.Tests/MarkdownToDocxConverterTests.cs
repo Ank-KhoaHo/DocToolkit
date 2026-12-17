@@ -332,4 +332,13 @@ public class MarkdownToDocxConverterTests
         Assert.Equal(new byte[] { 0x50, 0x4B, 0x03, 0x04 }, docx.Take(4).ToArray());
         Assert.Equal(string.Empty, DocxEditor.ExtractText(docx).Trim());
     }
+
+
+    // C50. The import options must allow no local image directory at all. Pinned on the options
+    // object, because an inherited default is exactly what an upstream patch release can change.
+    [Fact]
+    public void ImportOptions_AllowNoLocalImageDirectory()
+    {
+        Assert.Empty(MarkdownImportOptions.ForImport().AllowedImageDirectories);
+    }
 }

@@ -99,6 +99,7 @@ internal static class RunTextSplicer
                     if (match.Start == pos) rebuilt.Append(match.Value);
 
                     pos = Math.Min(match.End, nodeEnd);
+                    // Stryker disable once Equality : equivalent - with < a match ending exactly at nodeEnd stays current for one more pass, which advances nothing, then moves on
                     if (match.End <= nodeEnd) matchIndex++;
                     continue;
                 }
@@ -149,23 +150,27 @@ internal static class RunTextSplicer
     /// </summary>
     private static List<Match> FindMatches(string merged, IReadOnlyDictionary<string, string> replacements)
     {
+        // No tie-break among keys of equal length is needed: two distinct keys of one length can
+        // never both match at the same offset. (A ThenBy here was dead code, and its mutant
+        // could only survive - C50.)
         var keys = replacements.Keys
             .Where(k => !string.IsNullOrEmpty(k))
             .OrderByDescending(k => k.Length)
-            .ThenBy(k => k, StringComparer.Ordinal)
             .ToArray();
 
         var matches = new List<Match>();
         if (keys.Length == 0) return matches;
 
         var i = 0;
-        while (i < merged.Length)
+        while (
+            // Stryker disable once Equality : equivalent - with <= the extra pass at i == Length matches no non-empty key, so it only steps past the end
+            i < merged.Length)
         {
             string? hit = null;
             foreach (var key in keys)
             {
-                if (key.Length <= merged.Length - i &&
-                    merged.AsSpan(i).StartsWith(key.AsSpan(), StringComparison.Ordinal))
+                // StartsWith is false for a key longer than what is left, so no length guard (C50).
+                if (merged.AsSpan(i).StartsWith(key.AsSpan(), StringComparison.Ordinal))
                 {
                     hit = key;
                     break;

@@ -17,15 +17,22 @@ internal sealed class GuardedResourceLoader : IWebRequest
     // One client for the process. Per-conversion clients exhaust sockets; mutating shared client
     // state per request is the HtmlToOpenXml 3.5.0 bug being routed around. Neither happens when
     // every per-request value lives on the request or on a linked token.
-    private static readonly HttpClient Client = new(new SocketsHttpHandler
+    private static readonly HttpClient Client = new(CreateHandler())
+    {
+        Timeout = System.Threading.Timeout.InfiniteTimeSpan,   // per-request, via a linked token
+    };
+
+    /// <summary>
+    /// The handler behind <see cref="Client"/>, built here so a test can read its flags directly
+    /// (C50). <c>UseProxy</c> has no safe behavioural test: proving it means setting the
+    /// process-wide <c>HttpClient.DefaultProxy</c>, which other suites in the same assembly depend on.
+    /// </summary>
+    internal static SocketsHttpHandler CreateHandler() => new()
     {
         AllowAutoRedirect = false,      // each hop would need re-validating; an unvalidated hop is
                                         // the standard way past the address check below
         UseCookies = false,             // see FetchAsync_DoesNotSendBackACookieASiteTriedToSet...
-        UseProxy = false,               // a proxy is not tested against - see GuardedResourceLoaderTests
-    })
-    {
-        Timeout = System.Threading.Timeout.InfiniteTimeSpan,   // per-request, via a linked token
+        UseProxy = false,               // see GuardedResourceLoaderTests.TheHandlerNeverUsesAProxy
     };
 
     // Read once, here, rather than off the caller's RemoteImageOptions on each fetch. That object
@@ -112,7 +119,7 @@ internal sealed class GuardedResourceLoader : IWebRequest
     /// well-known IPv6 transition prefixes, so the caller can classify the real address rather than
     /// the IPv6 wrapper around it.
     /// </summary>
-    private static bool TryGetEmbeddedIPv4(IPAddress address, out IPAddress embedded)
+    internal static bool TryGetEmbeddedIPv4(IPAddress address, out IPAddress embedded)
     {
         var b = address.GetAddressBytes();
 

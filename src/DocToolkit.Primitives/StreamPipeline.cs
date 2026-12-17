@@ -98,6 +98,7 @@ internal static class StreamPipeline
         // already reject it by name rather than letting the package layer report a corrupt ZIP.
         if (scratch.Length == 0)
         {
+            // Stryker disable once Statement : equivalent - scratch is a MemoryStream; Dispose frees nothing the collector would not
             scratch.Dispose();
             throw new ArgumentException(emptyMessage, paramName);
         }
