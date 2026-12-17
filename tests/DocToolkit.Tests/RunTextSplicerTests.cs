@@ -578,4 +578,33 @@ public class RunTextSplicerTests
 
         Assert.Equal("a#b#c#", Merged(nodes));
     }
+
+    // =============================================================================================
+    // C51: the two null fallbacks. Func<T, string> and IReadOnlyDictionary<string, string> do not
+    // stop a caller passing null at run time, and a public ReplaceText caller can do exactly that.
+    // =============================================================================================
+
+    [Fact]
+    public void ANodeThatReadsAsNullCountsAsEmpty()
+    {
+        // The middle run reads as null. As "", the placeholder still spans the three runs and is
+        // found; as anything else, it is split apart and silently left in the document.
+        var nodes = Split("{na", "", "me}");
+
+        var changed = RunTextSplicer.Apply(
+            nodes, n => n.Text.Length == 0 ? null! : n.Text, (n, v) => n.Set(v),
+            new Dictionary<string, string> { ["{name}"] = "Ada" });
+
+        Assert.True(changed);
+        Assert.Equal("Ada", Merged(nodes));
+    }
+
+    [Fact]
+    public void ANullReplacementValueDeletesThePlaceholder()
+    {
+        var nodes = Split("Hello {name}!");
+
+        Assert.True(Apply(nodes, new Dictionary<string, string> { ["{name}"] = null! }));
+        Assert.Equal("Hello !", Merged(nodes));
+    }
 }

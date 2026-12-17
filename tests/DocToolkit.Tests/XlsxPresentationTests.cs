@@ -776,6 +776,54 @@ public class XlsxPresentationTests
         var comma = Assert.Throws<ArgumentException>(() => XlsxValidation.OneOf("A1", "Free, Pro"));
         Assert.Contains("comma", comma.Message, StringComparison.Ordinal);
         Assert.Contains("corrupt it silently", comma.Message, StringComparison.Ordinal);
+        // C51: the two phrases above survive the first half of the message being emptied, which is
+        // the half that names WHICH option to fix. In a list of forty, that name is the help.
+        Assert.Contains("\"Free, Pro\"", comma.Message, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void TheBoundAndQualifierMessagesSayWhyToo()
+    {
+        // C51, by the same judgement as the two tests around it: each of these says why the input
+        // is refused ("could never match", "nothing could satisfy") or what to do instead, so the
+        // phrase carrying that is pinned. They had no assertion at all.
+        var rule = Assert.Throws<ArgumentOutOfRangeException>(
+            () => XlsxRule.Between("A1:A9", 10, 1, XlsxHighlight.Red));
+        Assert.Contains("could never match", rule.Message, StringComparison.Ordinal);
+
+        var numbers = Assert.Throws<ArgumentOutOfRangeException>(
+            () => XlsxValidation.WholeNumberBetween("A1", 10, 1));
+        Assert.Contains("nothing could satisfy the rule", numbers.Message, StringComparison.Ordinal);
+
+        var dates = Assert.Throws<ArgumentOutOfRangeException>(
+            () => XlsxValidation.DateBetween("A1", new DateTime(2026, 12, 31), new DateTime(2026, 1, 1)));
+        Assert.Contains("latest date is before the earliest", dates.Message, StringComparison.Ordinal);
+
+        // WithMergedCells carries its own copy of the qualifier check (XlsxFormat.RequireRange), so
+        // XlsxRule's pinned copy above proves nothing about this one. Each of the three string
+        // pieces is asserted, because emptying any one of them leaves the other two readable.
+        var merged = Assert.Throws<ArgumentException>(() => XlsxFormat.None.WithMergedCells("Other!A1:B2"));
+        Assert.Contains("\"Other!A1:B2\" names a sheet", merged.Message, StringComparison.Ordinal);
+        Assert.Contains("Pass the range alone", merged.Message, StringComparison.Ordinal);
+        Assert.Contains("chooses the sheet.", merged.Message, StringComparison.Ordinal);
+        Assert.Equal("range", merged.ParamName);
+    }
+
+    [Fact]
+    public void ANullHyperlinkCommentOrMergedRangeIsRefusedWhereItIsPassed()
+    {
+        // C51: without the check a null is stored without complaint, and the failure surfaces only
+        // when the workbook is written - far from the call that caused it.
+        var link = Assert.Throws<ArgumentNullException>(() => XlsxFormat.None.WithHyperlink(null!));
+        Assert.Equal("hyperlink", link.ParamName);
+
+        var note = Assert.Throws<ArgumentNullException>(() => XlsxFormat.None.WithComment(null!));
+        Assert.Equal("comment", note.ParamName);
+
+        // RequireRange's own ThrowIfNull was removed as redundant; this proves the line after it
+        // (ThrowIfNullOrWhiteSpace) still refuses null with the same type and parameter name.
+        var range = Assert.Throws<ArgumentNullException>(() => XlsxFormat.None.WithMergedCells(null!));
+        Assert.Equal("range", range.ParamName);
     }
 
     [Fact]

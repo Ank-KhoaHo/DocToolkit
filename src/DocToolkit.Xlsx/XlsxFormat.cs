@@ -259,7 +259,10 @@ public sealed class XlsxFormat
     {
         RequireColumn(column);
         if (width <= 0)
+        {
+            // Stryker disable once String : deliberately unpinned - the words restate the guard; see XlsxPresentationTests.AnInstructionalMessageKeepsItsInSTRUCTION
             throw new ArgumentOutOfRangeException(nameof(width), width, "A column width must be positive.");
+        }
 
         var widths = new Dictionary<string, double>(ColumnWidths, StringComparer.OrdinalIgnoreCase)
         {
@@ -443,7 +446,8 @@ public sealed class XlsxFormat
     /// </summary>
     private static string RequireRange(string range, string paramName)
     {
-        ArgumentNullException.ThrowIfNull(range, paramName);
+        // ThrowIfNullOrWhiteSpace already throws ArgumentNullException for null, under the same
+        // parameter name, so a separate ThrowIfNull here was dead (C51).
         ArgumentException.ThrowIfNullOrWhiteSpace(range, paramName);
 
         if (range.Contains('!'))
