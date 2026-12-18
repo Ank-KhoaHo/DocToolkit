@@ -590,3 +590,10 @@ date,workflow,runs
 2026-12-15,Install smoke test,1
 2026-12-15,nuget stats,1
 2026-12-16,nuget stats,2
+2026-12-17,CI,4
+2026-12-17,CodeQL,4
+2026-12-17,Dependabot auto-merge,2
+2026-12-17,Mutation testing,4
+2026-12-17,Release PR automerge guard,2
+2026-12-17,nuget stats,1
+2026-12-17,release-please,2
