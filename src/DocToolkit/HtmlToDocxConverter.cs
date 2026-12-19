@@ -363,11 +363,8 @@ public static class HtmlToDocxConverter
         var ms = new MemoryStream();
         try
         {
-            using (var doc = WordprocessingDocument.Create(ms, WordprocessingDocumentType.Document))
+            using (var doc = WordDocumentFactory.Create(ms))
             {
-                var mainPart = doc.AddMainDocumentPart();
-                mainPart.Document = new Document(new Body());
-
                 // Two independent locks on the default path, because DocToolkit's users have no
                 // internet access at all and a single setting is a policy, not a guarantee:
                 //
