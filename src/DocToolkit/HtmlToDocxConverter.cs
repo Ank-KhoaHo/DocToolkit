@@ -1,5 +1,4 @@
 using DocumentFormat.OpenXml;
-using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
 using HtmlToOpenXml;
 using HtmlToOpenXml.IO;
@@ -382,7 +381,7 @@ public static class HtmlToDocxConverter
                 //     caller opted in: a GuardedResourceLoader bounds what it fetches to options's
                 //     timeout, byte cap, host allow-list and private-address block.
                 var converter = new HtmlConverter(
-                    mainPart,
+                    doc,
                     options is null
                         ? OfflineResourceLoader.Instance
                         : new GuardedResourceLoader(options))
@@ -392,20 +391,13 @@ public static class HtmlToDocxConverter
                         : ImageProcessingMode.Embed,
                 };
 
-                // Repair a rowspan that reaches past the last row of its table before the parser
-                // sees it. Returns the same string unless a cell actually overruns, and every
-                // document containing one throws today - so this cannot change a conversion that
-                // already works. See RowSpanClamp.
-                await converter.ParseBody(RowSpanClamp.Apply(html), ct).ConfigureAwait(false);
+                // When no page size is provided to HtmlToOpenXml, it defaults to A4.
+                var mainPart = doc.MainDocumentPart!;
+                mainPart.Document!.Body!.ReplaceChild<SectionProperties>(
+                    SectionPropertiesFactory.Build(mainPart, page),
+                    mainPart.Document!.Body!.GetLastChild<SectionProperties>());
 
-                // HtmlToOpenXml emits no w:sectPr of its own - measured, and the reason this
-                // exists: a document that states no page setup renders on whatever paper the
-                // reader's Word template happens to name, so the same HTML lands on Letter in
-                // the US and A4 elsewhere. Appended after ParseBody so it is the body's last
-                // child, which is the only position Word accepts.
-                mainPart.Document.Body!.AppendChild(SectionPropertiesFactory.Build(mainPart, page));
-
-                mainPart.Document.Save();
+                await converter.ParseBody(html, ct).ConfigureAwait(false);
             }
         }
         // Both ms.Dispose() calls below are EQUIVALENT under mutation and are excluded rather
@@ -476,6 +468,19 @@ public static class HtmlToDocxConverter
 
         var bytes = await ConvertAsync(html, page, ct).ConfigureAwait(false);
         await File.WriteAllBytesAsync(outputPath, bytes, ct).ConfigureAwait(false);
+    }
+
+    private static T? GetLastChild<T>(this OpenXmlElement element) where T : OpenXmlElement
+    {
+        if (element == null) return null;
+
+        for (int i = element.ChildElements.Count - 1; i >= 0; i--)
+        {
+            if (element.ChildElements[i] is T t)
+                return t;
+        }
+
+        return null;
     }
 
     /// <summary>
