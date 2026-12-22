@@ -277,7 +277,7 @@ internal sealed class GuardedResourceLoader : IWebRequest
 
             return new Resource
             {
-                Content = body,
+                Content = body, // HtmlToOpenxml's contract guarantees to dispose this stream
                 StatusCode = response.StatusCode,
             };
         }
