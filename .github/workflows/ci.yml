@@ -1044,7 +1044,7 @@ jobs:
         include:
           - name: core
             project: src/DocToolkit/DocToolkit.csproj
-            deps: "DocumentFormat.OpenXml,HtmlToOpenXml.dll,OfficeIMO.Word.Pdf,ClosedXML"
+            deps: "DocumentFormat.OpenXml,HtmlToOpenXml,OfficeIMO.Word.Pdf,ClosedXML"
           - name: extensions
             project: src/DocToolkit.Extensions.DependencyInjection/DocToolkit.Extensions.DependencyInjection.csproj
             deps: "Ank.DocToolkit,Microsoft.Extensions.DependencyInjection.Abstractions,Microsoft.Extensions.Options"

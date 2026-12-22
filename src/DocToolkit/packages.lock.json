@@ -4,9 +4,9 @@
     "net10.0": {
       "AngleSharp": {
         "type": "Direct",
-        "requested": "[1.8.3, )",
-        "resolved": "1.8.3",
-        "contentHash": "IiXdbBHzeKRUDayOFT/5nAqkY7Tqbtzr9dqoWrsfseLRs2r1j94qP8MmKnfs9aX+WHucmlmX8xq9QosIUJ/sbA=="
+        "requested": "[1.11.2, )",
+        "resolved": "1.11.2",
+        "contentHash": "Ny7ABb9kPRu93VQj53mjrQ1fhymWaFtYRg2ZqaV3CKEOYrqe5NLKhJSp0MluU3Hj0edPkqbG8XwHezYpnGvVIQ=="
       },
       "ClosedXML": {
         "type": "Direct",
@@ -30,15 +30,14 @@
           "DocumentFormat.OpenXml.Framework": "3.5.1"
         }
       },
-      "HtmlToOpenXml.dll": {
+      "HtmlToOpenXml": {
         "type": "Direct",
-        "requested": "[3.5.0, )",
-        "resolved": "3.5.0",
-        "contentHash": "ULQqQidtvWfGhds11YWG0uAkRYGXFzn3mNA6ZVnByJUV/1pqkR4fVAF3f7V1cSbpdSWCwoPtFbAef//rUNCmKA==",
+        "requested": "[4.5.0, )",
+        "resolved": "4.5.0",
+        "contentHash": "zKYaFTdTGxbFbK465jzJWPpMJV39plhHdJPIFrDmsjxY+bbtgBHPT0XZax6/Pz+y9N365AjG4laW2nWfG632Jg==",
         "dependencies": {
-          "AngleSharp": "1.5.0",
-          "DocumentFormat.OpenXml": "3.5.1",
-          "Microsoft.Extensions.Logging.Abstractions": "6.0.0"
+          "AngleSharp": "1.11.2",
+          "DocumentFormat.OpenXml": "3.5.1"
         }
       },
       "OfficeIMO.Excel": {
@@ -293,11 +292,11 @@
       "doctoolkit.docx": {
         "type": "Project",
         "dependencies": {
-          "AngleSharp": "[1.8.3, )",
+          "AngleSharp": "[1.11.2, )",
           "ClosedXML": "[0.105.1, )",
-          "DocToolkit.Primitives": "[0.61.0, )",
+          "DocToolkit.Primitives": "[0.61.1, )",
           "DocumentFormat.OpenXml": "[3.5.1, )",
-          "HtmlToOpenXml.dll": "[3.5.0, )",
+          "HtmlToOpenXml": "[4.5.0, )",
           "OfficeIMO.Excel": "[3.5.3, )",
           "OfficeIMO.Excel.Pdf": "[3.5.3, )",
           "OfficeIMO.PowerPoint": "[3.5.3, )",
@@ -316,11 +315,11 @@
       "doctoolkit.html": {
         "type": "Project",
         "dependencies": {
-          "AngleSharp": "[1.8.3, )",
+          "AngleSharp": "[1.11.2, )",
           "ClosedXML": "[0.105.1, )",
-          "DocToolkit.Primitives": "[0.61.0, )",
+          "DocToolkit.Primitives": "[0.61.1, )",
           "DocumentFormat.OpenXml": "[3.5.1, )",
-          "HtmlToOpenXml.dll": "[3.5.0, )",
+          "HtmlToOpenXml": "[4.5.0, )",
           "OfficeIMO.Excel": "[3.5.3, )",
           "OfficeIMO.Excel.Pdf": "[3.5.3, )",
           "OfficeIMO.PowerPoint": "[3.5.3, )",
@@ -339,11 +338,11 @@
       "doctoolkit.pdf": {
         "type": "Project",
         "dependencies": {
-          "AngleSharp": "[1.8.3, )",
+          "AngleSharp": "[1.11.2, )",
           "ClosedXML": "[0.105.1, )",
-          "DocToolkit.Primitives": "[0.61.0, )",
+          "DocToolkit.Primitives": "[0.61.1, )",
           "DocumentFormat.OpenXml": "[3.5.1, )",
-          "HtmlToOpenXml.dll": "[3.5.0, )",
+          "HtmlToOpenXml": "[4.5.0, )",
           "OfficeIMO.Excel": "[3.5.3, )",
           "OfficeIMO.Excel.Pdf": "[3.5.3, )",
           "OfficeIMO.PowerPoint": "[3.5.3, )",
@@ -362,11 +361,11 @@
       "doctoolkit.pptx": {
         "type": "Project",
         "dependencies": {
-          "AngleSharp": "[1.8.3, )",
+          "AngleSharp": "[1.11.2, )",
           "ClosedXML": "[0.105.1, )",
-          "DocToolkit.Primitives": "[0.61.0, )",
+          "DocToolkit.Primitives": "[0.61.1, )",
           "DocumentFormat.OpenXml": "[3.5.1, )",
-          "HtmlToOpenXml.dll": "[3.5.0, )",
+          "HtmlToOpenXml": "[4.5.0, )",
           "OfficeIMO.Excel": "[3.5.3, )",
           "OfficeIMO.Excel.Pdf": "[3.5.3, )",
           "OfficeIMO.PowerPoint": "[3.5.3, )",
@@ -385,10 +384,10 @@
       "doctoolkit.primitives": {
         "type": "Project",
         "dependencies": {
-          "AngleSharp": "[1.8.3, )",
+          "AngleSharp": "[1.11.2, )",
           "ClosedXML": "[0.105.1, )",
           "DocumentFormat.OpenXml": "[3.5.1, )",
-          "HtmlToOpenXml.dll": "[3.5.0, )",
+          "HtmlToOpenXml": "[4.5.0, )",
           "OfficeIMO.Excel": "[3.5.3, )",
           "OfficeIMO.Excel.Pdf": "[3.5.3, )",
           "OfficeIMO.PowerPoint": "[3.5.3, )",
@@ -407,11 +406,11 @@
       "doctoolkit.xlsx": {
         "type": "Project",
         "dependencies": {
-          "AngleSharp": "[1.8.3, )",
+          "AngleSharp": "[1.11.2, )",
           "ClosedXML": "[0.105.1, )",
-          "DocToolkit.Primitives": "[0.61.0, )",
+          "DocToolkit.Primitives": "[0.61.1, )",
           "DocumentFormat.OpenXml": "[3.5.1, )",
-          "HtmlToOpenXml.dll": "[3.5.0, )",
+          "HtmlToOpenXml": "[4.5.0, )",
           "OfficeIMO.Excel": "[3.5.3, )",
           "OfficeIMO.Excel.Pdf": "[3.5.3, )",
           "OfficeIMO.PowerPoint": "[3.5.3, )",
@@ -431,9 +430,9 @@
     "net8.0": {
       "AngleSharp": {
         "type": "Direct",
-        "requested": "[1.8.3, )",
-        "resolved": "1.8.3",
-        "contentHash": "IiXdbBHzeKRUDayOFT/5nAqkY7Tqbtzr9dqoWrsfseLRs2r1j94qP8MmKnfs9aX+WHucmlmX8xq9QosIUJ/sbA=="
+        "requested": "[1.11.2, )",
+        "resolved": "1.11.2",
+        "contentHash": "Ny7ABb9kPRu93VQj53mjrQ1fhymWaFtYRg2ZqaV3CKEOYrqe5NLKhJSp0MluU3Hj0edPkqbG8XwHezYpnGvVIQ=="
       },
       "ClosedXML": {
         "type": "Direct",
@@ -457,15 +456,14 @@
           "DocumentFormat.OpenXml.Framework": "3.5.1"
         }
       },
-      "HtmlToOpenXml.dll": {
+      "HtmlToOpenXml": {
         "type": "Direct",
-        "requested": "[3.5.0, )",
-        "resolved": "3.5.0",
-        "contentHash": "ULQqQidtvWfGhds11YWG0uAkRYGXFzn3mNA6ZVnByJUV/1pqkR4fVAF3f7V1cSbpdSWCwoPtFbAef//rUNCmKA==",
+        "requested": "[4.5.0, )",
+        "resolved": "4.5.0",
+        "contentHash": "zKYaFTdTGxbFbK465jzJWPpMJV39plhHdJPIFrDmsjxY+bbtgBHPT0XZax6/Pz+y9N365AjG4laW2nWfG632Jg==",
         "dependencies": {
-          "AngleSharp": "1.5.0",
-          "DocumentFormat.OpenXml": "3.5.1",
-          "Microsoft.Extensions.Logging.Abstractions": "6.0.0"
+          "AngleSharp": "1.11.2",
+          "DocumentFormat.OpenXml": "3.5.1"
         }
       },
       "OfficeIMO.Excel": {
@@ -744,11 +742,11 @@
       "doctoolkit.docx": {
         "type": "Project",
         "dependencies": {
-          "AngleSharp": "[1.8.3, )",
+          "AngleSharp": "[1.11.2, )",
           "ClosedXML": "[0.105.1, )",
-          "DocToolkit.Primitives": "[0.61.0, )",
+          "DocToolkit.Primitives": "[0.61.1, )",
           "DocumentFormat.OpenXml": "[3.5.1, )",
-          "HtmlToOpenXml.dll": "[3.5.0, )",
+          "HtmlToOpenXml": "[4.5.0, )",
           "OfficeIMO.Excel": "[3.5.3, )",
           "OfficeIMO.Excel.Pdf": "[3.5.3, )",
           "OfficeIMO.PowerPoint": "[3.5.3, )",
@@ -767,11 +765,11 @@
       "doctoolkit.html": {
         "type": "Project",
         "dependencies": {
-          "AngleSharp": "[1.8.3, )",
+          "AngleSharp": "[1.11.2, )",
           "ClosedXML": "[0.105.1, )",
-          "DocToolkit.Primitives": "[0.61.0, )",
+          "DocToolkit.Primitives": "[0.61.1, )",
           "DocumentFormat.OpenXml": "[3.5.1, )",
-          "HtmlToOpenXml.dll": "[3.5.0, )",
+          "HtmlToOpenXml": "[4.5.0, )",
           "OfficeIMO.Excel": "[3.5.3, )",
           "OfficeIMO.Excel.Pdf": "[3.5.3, )",
           "OfficeIMO.PowerPoint": "[3.5.3, )",
@@ -790,11 +788,11 @@
       "doctoolkit.pdf": {
         "type": "Project",
         "dependencies": {
-          "AngleSharp": "[1.8.3, )",
+          "AngleSharp": "[1.11.2, )",
           "ClosedXML": "[0.105.1, )",
-          "DocToolkit.Primitives": "[0.61.0, )",
+          "DocToolkit.Primitives": "[0.61.1, )",
           "DocumentFormat.OpenXml": "[3.5.1, )",
-          "HtmlToOpenXml.dll": "[3.5.0, )",
+          "HtmlToOpenXml": "[4.5.0, )",
           "OfficeIMO.Excel": "[3.5.3, )",
           "OfficeIMO.Excel.Pdf": "[3.5.3, )",
           "OfficeIMO.PowerPoint": "[3.5.3, )",
@@ -813,11 +811,11 @@
       "doctoolkit.pptx": {
         "type": "Project",
         "dependencies": {
-          "AngleSharp": "[1.8.3, )",
+          "AngleSharp": "[1.11.2, )",
           "ClosedXML": "[0.105.1, )",
-          "DocToolkit.Primitives": "[0.61.0, )",
+          "DocToolkit.Primitives": "[0.61.1, )",
           "DocumentFormat.OpenXml": "[3.5.1, )",
-          "HtmlToOpenXml.dll": "[3.5.0, )",
+          "HtmlToOpenXml": "[4.5.0, )",
           "OfficeIMO.Excel": "[3.5.3, )",
           "OfficeIMO.Excel.Pdf": "[3.5.3, )",
           "OfficeIMO.PowerPoint": "[3.5.3, )",
@@ -836,10 +834,10 @@
       "doctoolkit.primitives": {
         "type": "Project",
         "dependencies": {
-          "AngleSharp": "[1.8.3, )",
+          "AngleSharp": "[1.11.2, )",
           "ClosedXML": "[0.105.1, )",
           "DocumentFormat.OpenXml": "[3.5.1, )",
-          "HtmlToOpenXml.dll": "[3.5.0, )",
+          "HtmlToOpenXml": "[4.5.0, )",
           "OfficeIMO.Excel": "[3.5.3, )",
           "OfficeIMO.Excel.Pdf": "[3.5.3, )",
           "OfficeIMO.PowerPoint": "[3.5.3, )",
@@ -858,11 +856,11 @@
       "doctoolkit.xlsx": {
         "type": "Project",
         "dependencies": {
-          "AngleSharp": "[1.8.3, )",
+          "AngleSharp": "[1.11.2, )",
           "ClosedXML": "[0.105.1, )",
-          "DocToolkit.Primitives": "[0.61.0, )",
+          "DocToolkit.Primitives": "[0.61.1, )",
           "DocumentFormat.OpenXml": "[3.5.1, )",
-          "HtmlToOpenXml.dll": "[3.5.0, )",
+          "HtmlToOpenXml": "[4.5.0, )",
           "OfficeIMO.Excel": "[3.5.3, )",
           "OfficeIMO.Excel.Pdf": "[3.5.3, )",
           "OfficeIMO.PowerPoint": "[3.5.3, )",

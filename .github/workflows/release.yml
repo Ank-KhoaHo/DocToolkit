@@ -332,7 +332,7 @@ jobs:
 
           packages = {
               'Ank.DocToolkit': [
-                  'DocumentFormat.OpenXml', 'HtmlToOpenXml.dll', 'OfficeIMO.Word.Pdf', 'ClosedXML',
+                  'DocumentFormat.OpenXml', 'HtmlToOpenXml', 'OfficeIMO.Word.Pdf', 'ClosedXML',
               ],
               'Ank.DocToolkit.Extensions.DependencyInjection': [
                   'Ank.DocToolkit', 'Microsoft.Extensions.DependencyInjection.Abstractions',
