@@ -32,9 +32,9 @@
       },
       "HtmlToOpenXml": {
         "type": "Direct",
-        "requested": "[4.5.0, )",
-        "resolved": "4.5.0",
-        "contentHash": "zKYaFTdTGxbFbK465jzJWPpMJV39plhHdJPIFrDmsjxY+bbtgBHPT0XZax6/Pz+y9N365AjG4laW2nWfG632Jg==",
+        "requested": "[4.5.1, )",
+        "resolved": "4.5.1",
+        "contentHash": "nvSKkP3upwbwxlP0CpWu1Kzhyu/e33hDPcVXvmGQQht5HRH0YiZqpdZSWGDXMRktNWh/fgrYYaYLI2Mv5buyXg==",
         "dependencies": {
           "AngleSharp": "1.11.2",
           "DocumentFormat.OpenXml": "3.5.1"
@@ -321,9 +321,9 @@
       },
       "HtmlToOpenXml": {
         "type": "Direct",
-        "requested": "[4.5.0, )",
-        "resolved": "4.5.0",
-        "contentHash": "zKYaFTdTGxbFbK465jzJWPpMJV39plhHdJPIFrDmsjxY+bbtgBHPT0XZax6/Pz+y9N365AjG4laW2nWfG632Jg==",
+        "requested": "[4.5.1, )",
+        "resolved": "4.5.1",
+        "contentHash": "nvSKkP3upwbwxlP0CpWu1Kzhyu/e33hDPcVXvmGQQht5HRH0YiZqpdZSWGDXMRktNWh/fgrYYaYLI2Mv5buyXg==",
         "dependencies": {
           "AngleSharp": "1.11.2",
           "DocumentFormat.OpenXml": "3.5.1"
