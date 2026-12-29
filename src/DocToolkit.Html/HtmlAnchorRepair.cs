@@ -69,8 +69,8 @@ internal static class HtmlAnchorRepair
         }
         catch
         {
-            // Same reasoning as RowSpanClamp: if it cannot be parsed here it will not be parsed
-            // downstream either, and the real converter should produce the real diagnostic.
+            // If it cannot be parsed here it will not be parsed downstream either, and the real
+            // converter should produce the real diagnostic.
             return html;
         }
 

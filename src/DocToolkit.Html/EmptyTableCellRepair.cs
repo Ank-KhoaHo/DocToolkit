@@ -30,9 +30,8 @@ namespace DocToolkit;
 /// <b>What does work is giving the cell a non-breaking space</b>, which is what authors of that era
 /// wrote in spacer cells for exactly this reason. It is invisible: a browser renders
 /// <c>&lt;td&gt; &lt;/td&gt;</c> and <c>&lt;td&gt;&amp;nbsp;&lt;/td&gt;</c> identically, so this
-/// changes nothing a reader can see. That makes it the same class of repair as
-/// <see cref="RowSpanClamp"/> - restating the document in a form the renderer can read - rather than
-/// an override of anything the author chose.
+/// changes nothing a reader can see. That makes it a restatement of the document in a form the
+/// renderer can read, rather than an override of anything the author chose.
 ///
 /// <b>Only cells with no content at all are touched.</b> A cell holding an image, or any element, is
 /// left exactly as it is: it is not the empty case, and this must not become a general licence to
