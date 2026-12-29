@@ -270,7 +270,9 @@ internal sealed class GuardedResourceLoader : IWebRequest
                 return null;
             }
 
-            activity?.SetTag("doctoolkit.remote_image.bytes", body.Length);
+            // The span tag has always been an int, and exporters keep the type they first saw.
+            // A MemoryStream never holds more than int.MaxValue bytes, so the cast is exact.
+            activity?.SetTag("doctoolkit.remote_image.bytes", (int)body.Length);
             Telemetry.RemoteImageBytes.Record(
                 body.Length, new KeyValuePair<string, object?>("server.address", host));
             Telemetry.RecordOutcome(activity, Telemetry.Outcomes.Ok, host);
