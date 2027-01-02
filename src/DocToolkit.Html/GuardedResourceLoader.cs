@@ -270,14 +270,16 @@ internal sealed class GuardedResourceLoader : IWebRequest
                 return null;
             }
 
-            activity?.SetTag("doctoolkit.remote_image.bytes", body.Length);
+            // The span tag has always been an int, and exporters keep the type they first saw.
+            // A MemoryStream never holds more than int.MaxValue bytes, so the cast is exact.
+            activity?.SetTag("doctoolkit.remote_image.bytes", (int)body.Length);
             Telemetry.RemoteImageBytes.Record(
                 body.Length, new KeyValuePair<string, object?>("server.address", host));
             Telemetry.RecordOutcome(activity, Telemetry.Outcomes.Ok, host);
 
             return new Resource
             {
-                Content = new MemoryStream(body),
+                Content = body, // HtmlToOpenxml's contract guarantees to dispose this stream
                 StatusCode = response.StatusCode,
             };
         }
@@ -300,7 +302,7 @@ internal sealed class GuardedResourceLoader : IWebRequest
     /// <c>Content-Length</c> is never trusted: a hostile server can declare 1 KB and send a
     /// gigabyte. Returns null if the cap is exceeded.
     /// </summary>
-    private async Task<byte[]?> ReadCappedAsync(HttpResponseMessage response, CancellationToken ct)
+    private async Task<Stream?> ReadCappedAsync(HttpResponseMessage response, CancellationToken ct)
     {
         // Two awaits hide in the `await using` declaration form: the one that produces the stream,
         // and the DISPOSAL. Only the first can carry ConfigureAwait there, and the second is the
@@ -308,7 +310,7 @@ internal sealed class GuardedResourceLoader : IWebRequest
         var source = await response.Content.ReadAsStreamAsync(ct).ConfigureAwait(false);
         await using (source.ConfigureAwait(false))
         {
-            using var buffer = new MemoryStream();
+            var buffer = new MemoryStream();
 
             var chunk = new byte[8192];
             int read;
@@ -318,7 +320,8 @@ internal sealed class GuardedResourceLoader : IWebRequest
                 buffer.Write(chunk, 0, read);
             }
 
-            return buffer.ToArray();
+            buffer.Position = 0L;
+            return buffer;
         }
     }
 
