@@ -13,9 +13,12 @@ repo-wide tooling (CI, release pipeline).
 ## [0.61.2](https://github.com/Ank-KhoaHo/DocToolkit/compare/v0.61.1...v0.61.2) (2027-01-02)
 
 
-### Fixed
+### Changed
 
-* make PageSetup.Landscape() always return a landscape page ([#582](https://github.com/Ank-KhoaHo/DocToolkit/issues/582)) ([ce1ba9b](https://github.com/Ank-KhoaHo/DocToolkit/commit/ce1ba9b51fa3462a04526423abf4261ba4c8d7cc))
+* **Core: `PageSetup.Landscape()` now always returns a landscape page.** A page that is
+  already landscape, or square, comes back unchanged, so `PageSetup.A4.Landscape().Landscape()`
+  stays landscape. Before, every call swapped width and height, and a second call gave a portrait
+  page again. A portrait page is turned as before. ([#582](https://github.com/Ank-KhoaHo/DocToolkit/issues/582)) ([ce1ba9b](https://github.com/Ank-KhoaHo/DocToolkit/commit/ce1ba9b51fa3462a04526423abf4261ba4c8d7cc))
 
 ## [0.61.1](https://github.com/Ank-KhoaHo/DocToolkit/compare/v0.61.0...v0.61.1) (2026-12-12)
 
