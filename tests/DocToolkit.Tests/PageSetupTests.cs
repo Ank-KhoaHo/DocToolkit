@@ -58,16 +58,37 @@ public class PageSetupTests
         Assert.Equal(40, page.LeftPoints, 3);
     }
 
-    // Landscape() swaps rather than "makes the long side horizontal", so calling it twice returns
-    // to portrait. This pins the semantics: an implementation that normalised instead would be
-    // idempotent, and this test is the only thing that tells the two apart.
+    // Landscape() makes the long side horizontal; it does not swap blindly. Calling it twice stays
+    // landscape (issue #581): an implementation that swapped every call would return to portrait,
+    // and this test is the one that tells the two apart.
     [Fact]
-    public void Landscape_TwiceReturnsToTheOriginalOrientation()
+    public void Landscape_TwiceStaysLandscape()
     {
         var page = PageSetup.A4.Landscape().Landscape();
 
-        Assert.Equal(595.3, page.WidthPoints, 3);
-        Assert.Equal(841.9, page.HeightPoints, 3);
+        Assert.Equal(841.9, page.WidthPoints, 3);
+        Assert.Equal(595.3, page.HeightPoints, 3);
+    }
+
+    // A caller handed a page they did not build can call Landscape() without first asking which way
+    // it faces. An already-landscape page comes back as it is, margins and all.
+    [Fact]
+    public void Landscape_OnALandscapePage_ReturnsItUnchanged()
+    {
+        var page = PageSetup.Custom(800, 600).WithMargins(10, 20, 30, 40);
+
+        Assert.Same(page, page.Landscape());
+    }
+
+    // A square page has no longer side, so it has no orientation to change. Assert.Same, not equal
+    // dimensions: a swap of a square gives the same numbers, and only identity shows it was not
+    // swapped — which is what separates "width > height" from "width >= height" in the check.
+    [Fact]
+    public void Landscape_OnASquarePage_ReturnsItUnchanged()
+    {
+        var page = PageSetup.Custom(500, 500).WithMargins(10, 20, 30, 40);
+
+        Assert.Same(page, page.Landscape());
     }
 
     [Fact]
@@ -278,11 +299,11 @@ public class PageSetupTests
     }
 
     // Landscape() swaps the dimensions under margins that were valid in portrait, so it has to
-    // re-check rather than assume. A tall page with big horizontal margins becomes a short one.
+    // re-check rather than assume. A tall page with big vertical margins becomes a short one.
     [Fact]
     public void Landscape_RejectsASwapThatLeavesNoContentArea()
     {
-        var page = PageSetup.Custom(400, 100).WithMargins(0, 150, 0, 150);
+        var page = PageSetup.Custom(100, 400).WithMargins(150, 0, 150, 0);
 
         Assert.Throws<ArgumentException>(() => page.Landscape());
     }

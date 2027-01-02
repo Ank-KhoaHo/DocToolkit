@@ -6,7 +6,7 @@ namespace DocToolkit;
 /// The paper a generated document is laid out on: size, orientation and margins, all in points.
 ///
 /// Immutable and built by factories — <see cref="A4"/>, <see cref="Letter"/> or
-/// <see cref="Custom"/> — then copied by <see cref="Landscape"/> and <c>WithMargins</c>. The same
+/// <see cref="Custom"/> — then derived with <see cref="Landscape"/> and <c>WithMargins</c>. The same
 /// shape as <c>DocxBlock</c>, <c>PptxSlide</c>, <c>XlsxSheet</c> and
 /// <c>XlsxFormula</c>, so the five read as a set.
 ///
@@ -139,9 +139,11 @@ public sealed class PageSetup
     }
 
     /// <summary>
-    /// A copy with the width and height swapped, keeping the margins as they are.
+    /// This page turned so its longer side is horizontal, keeping the margins as they are.
     ///
-    /// This <b>swaps</b> rather than normalises, so calling it twice returns to where you started.
+    /// A portrait page comes back with its width and height swapped. A page that is already
+    /// landscape, or square, comes back unchanged — so calling this twice stays landscape, and it is
+    /// safe on a page whose orientation you do not know.
     /// </summary>
     /// <exception cref="ArgumentException">
     /// The swap leaves no content area — the margins were valid against the old dimensions and are
@@ -149,6 +151,10 @@ public sealed class PageSetup
     /// </exception>
     public PageSetup Landscape()
     {
+        // A square has no longer side to turn, so it counts as landscape already.
+        if (WidthPoints >= HeightPoints)
+            return this;
+
         RequireContentArea(
             HeightPoints, WidthPoints, TopPoints, RightPoints, BottomPoints, LeftPoints);
 
