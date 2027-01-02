@@ -406,6 +406,13 @@ jobs:
           dotnet publish tests/TrimProbe -c Release -r linux-x64 --nologo 2>&1 | tee trim.log
           test "${PIPESTATUS[0]}" -eq 0
 
+      # tools/CorpusProbe sits outside DocToolkit.sln, like TrimProbe, and only corpus.yml runs it -
+      # monthly. It stopped compiling when the core split into per-concern projects, and five
+      # monthly runs failed before anyone looked. Building it here makes an API move fail the pull
+      # request that causes it. Build only: the conversion run needs the third-party corpus.
+      - name: Build the corpus probe
+        run: dotnet build tools/CorpusProbe -c Release --nologo
+
       # Attribution matters more than the count. A warning from ClosedXML is a fact about a
       # dependency we do not control and must not fail the build; a warning naming DocToolkit is
       # ours and must.

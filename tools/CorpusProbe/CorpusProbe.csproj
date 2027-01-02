@@ -23,7 +23,20 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <!--
+      All six, not just the core. DocToolkit.csproj references its per-concern projects with
+      PrivateAssets="all" (they ship inside the one package), so a type that lives in
+      DocToolkit.Primitives - LegacyDocOptions, for one - is invisible through the core reference
+      alone. This probe referenced only the core and stopped compiling when the split landed
+      (2026-08-23); ci.yml now builds it on every pull request, so that cannot stay silent again.
+    -->
     <ProjectReference Include="..\..\src\DocToolkit\DocToolkit.csproj" />
+    <ProjectReference Include="..\..\src\DocToolkit.Primitives\DocToolkit.Primitives.csproj" />
+    <ProjectReference Include="..\..\src\DocToolkit.Docx\DocToolkit.Docx.csproj" />
+    <ProjectReference Include="..\..\src\DocToolkit.Xlsx\DocToolkit.Xlsx.csproj" />
+    <ProjectReference Include="..\..\src\DocToolkit.Pptx\DocToolkit.Pptx.csproj" />
+    <ProjectReference Include="..\..\src\DocToolkit.Pdf\DocToolkit.Pdf.csproj" />
+    <ProjectReference Include="..\..\src\DocToolkit.Html\DocToolkit.Html.csproj" />
     <PackageReference Include="System.Text.Encoding.CodePages" Version="8.0.0" />
   </ItemGroup>
 
