@@ -10,6 +10,13 @@ version, from a single tag (see README.md > Releasing). Entries below are prefix
 **Extensions:** when they apply to only one package; unprefixed entries apply to both or to
 repo-wide tooling (CI, release pipeline).
 
+## [0.61.2](https://github.com/Ank-KhoaHo/DocToolkit/compare/v0.61.1...v0.61.2) (2027-01-02)
+
+
+### Fixed
+
+* make PageSetup.Landscape() always return a landscape page ([#582](https://github.com/Ank-KhoaHo/DocToolkit/issues/582)) ([ce1ba9b](https://github.com/Ank-KhoaHo/DocToolkit/commit/ce1ba9b51fa3462a04526423abf4261ba4c8d7cc))
+
 ## [0.61.1](https://github.com/Ank-KhoaHo/DocToolkit/compare/v0.61.0...v0.61.1) (2026-12-12)
 
 
